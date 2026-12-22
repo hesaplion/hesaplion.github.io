@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://hesaplion.github.io/img/simge.png">
 <link rel="icon" href="img/simge.png">
 <link rel="stylesheet" href="stil.css">
+<script src="hareket.js" defer></script>
 </head>
 <body>
 <header><div class="wrap top"><a class="logo" href="./" aria-label="Hesaplio ana sayfa">Hesapl<span>ı</span>o</a><nav aria-label="Menü"><a href="./#ozellikler">Özellikler</a><a href="./#iletisim">Bize Ulaş</a></nav></div></header>
@@ -22,7 +23,14 @@
     <p class="lead">Gelir ve giderini saniyeler içinde yaz, bütçeni tek bakışta gör. Ücretsiz, reklamsız. Kayıtların yalnızca senin telefonunda.</p>
     <div class="stores"><div class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00a0ff" d="M3 1.5 13 12 3 22.5z"/><path fill="#00e676" d="M3 1.5 16.4 8.6 13 12z"/><path fill="#ffd500" d="M16.4 8.6 22 12l-5.6 3.4L13 12z"/><path fill="#ff3a44" d="M3 22.5 13 12l3.4 3.4z"/></svg><span><small>Yakında</small>Google Play</span></div><div class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Yakında</small>App Store</span></div></div>
   </div>
-  <div class="phone"><img src="img/tema.png" alt="Hesaplio tema seçimi ekranı, altın tema seçili" width="440" height="956"></div>
+  <div class="hero-phone">
+    <div class="phone scroller" data-tilt role="img" aria-label="Hesaplio ana sayfası: toplam varlık, kartlar, birikim hedefleri, yaklaşan ödemeler ve son işlemler">
+      <img class="sc-top" src="img/ana-ust.jpg" alt="" width="600" height="84">
+      <div class="sc-view"><img class="sc-long" src="img/ana-uzun.jpg" alt="" width="600" height="2131"></div>
+      <img class="sc-bar" src="img/ana-alt.jpg" alt="" width="600" height="142">
+    </div>
+    <div class="float-card" aria-hidden="true"><small>Toplam Net Varlık</small><strong data-count="86543.83" data-decimals="2" data-after=" ₺">86.543,83 ₺</strong><span>↗ %37 bu ay</span></div>
+  </div>
 </section>
 
 <section id="ozellikler" class="wrap facts">
@@ -32,9 +40,18 @@
   <div><h3>Birikim hedefi</h3><p>Tatil, telefon, araba. Hedefini koy, biriktikçe dolduğunu izle.</p></div>
 </section>
 
-<section class="wrap row"><div><h2>Sor, hemen cevaplasın</h2><p>Hesaplio Asistan "Bu ay markete ne harcadım?" gibi sorularını kendi kayıtlarından hesaplar. İnternete bağlanmaz, ücreti yoktur.</p></div><div class="phone"><img src="img/analiz.png" alt="Analiz ekranı: Hesaplio Asistan ve harcama dağılımı" width="440" height="956" loading="lazy"></div></section>
-<section class="wrap row flip"><div><h2>Ana ekranını sen diz</h2><p>Bugün harcayabileceğin tutar, haftalık grafik, kartların, hedeflerin. Aç, kapat, sırala. Altı temadan birini seç, uygulama ona bürünsün.</p></div><div class="phone"><img src="img/duzenle.png" alt="Ana ekranı düzenleme sayfası" width="440" height="956" loading="lazy"></div></section>
-<section class="wrap row"><div><h2>Ayın tek dosyada</h2><p>Aylık raporunu PDF olarak hazırla, aç, paylaş. Yedeğini şifreli al, yeni telefonunda geri yükle.</p></div><div class="phone"><img src="img/rapor.png" alt="Aylık Raporlar ekranı" width="440" height="956" loading="lazy"></div></section>
+<section class="wrap row"><div><h2>Sor, hemen cevaplasın</h2><p>Hesaplio Asistan "Bu ay markete ne harcadım?" gibi sorularını kendi kayıtlarından hesaplar. İnternete bağlanmaz, ücreti yoktur.</p></div><div class="phone" data-tilt><img src="img/analiz.png" alt="Analiz ekranı: Hesaplio Asistan ve harcama dağılımı" width="440" height="956" loading="lazy"></div></section>
+<section class="wrap row flip"><div><h2>Ana ekranını sen diz</h2><p>Bugün harcayabileceğin tutar, haftalık grafik, kartların, hedeflerin. Aç, kapat, sırala. Altı temadan birini seç, uygulama ona bürünsün.</p></div><div class="phone" data-tilt><img src="img/duzenle.png" alt="Ana ekranı düzenleme sayfası" width="440" height="956" loading="lazy"></div></section>
+<section class="wrap row"><div><h2>Ayın tek dosyada</h2><p>Aylık raporunu PDF olarak hazırla, aç, paylaş. Yedeğini şifreli al, yeni telefonunda geri yükle.</p></div><div class="phone" data-tilt><img src="img/rapor.png" alt="Aylık Raporlar ekranı" width="440" height="956" loading="lazy"></div></section>
+
+<section class="themes" aria-label="Renk temaları"><div class="themes-track"><div class="themes-stick wrap">
+  <div>
+    <h2>Tamamen <em>senin</em></h2>
+    <p>Altı renk temasından birini seç, bütün uygulama ona bürünsün. Kaydırdıkça hepsini gör.</p>
+    <ul class="theme-names"><li class="on">Altın</li><li>Titanyum</li><li>Mat Siyah</li><li>Gün Batımı</li><li>Saf Beyaz</li><li>Gün Işığı</li></ul>
+  </div>
+  <div class="phone theme-phone"><img class="on" src="img/tema-altin.jpg" alt="Hesaplio ana sayfası, Altın teması" width="600" height="1333"><img src="img/tema-titanyum.jpg" alt="Hesaplio ana sayfası, Titanyum teması" width="600" height="1333" loading="lazy"><img src="img/tema-mat-siyah.jpg" alt="Hesaplio ana sayfası, Mat Siyah teması" width="600" height="1333" loading="lazy"><img src="img/tema-gun-batimi.jpg" alt="Hesaplio ana sayfası, Gün Batımı teması" width="600" height="1333" loading="lazy"><img src="img/tema-saf-beyaz.jpg" alt="Hesaplio ana sayfası, Saf Beyaz teması" width="600" height="1333" loading="lazy"><img src="img/tema-gun-isigi.jpg" alt="Hesaplio ana sayfası, Gün Işığı teması" width="600" height="1333" loading="lazy"></div>
+</div></div></section>
 
 <section class="wrap news" id="yenilikler">
   <h2>Son sürümde neler var?</h2>
@@ -45,6 +62,12 @@
 <section class="wrap private">
   <h2>Kayıtların telefonundan çıkmaz</h2>
   <p>Hesaplio'nun bir sunucusu yok. Gelirin, giderin ve fotoğrafın yalnızca senin telefonunda durur. Parmak izi ya da Face ID ile kilitleyebilir, tutarları tek dokunuşla gizleyebilirsin.</p>
+  <div class="stats">
+    <div><b data-count="6">6</b><span>renk teması</span></div>
+    <div><b>0</b><span>reklam</span></div>
+    <div><b>0</b><span>sunucu</span></div>
+    <div><b data-count="100" data-before="%">%100</b><span>ücretsiz</span></div>
+  </div>
   <a href="gizlilik.html">Gizlilik politikasını oku</a>
 </section>
 
