@@ -28,7 +28,7 @@ header { position: sticky; top: 0; z-index: 2; background: rgb(10 20 17 / .92); 
 .button { display: inline-block; background: var(--green); color: #052e16; font-weight: 700; text-decoration: none; padding: 15px 26px; border-radius: 16px; overflow-wrap: anywhere }
 .button:hover { background: #5af0a5 }
 
-.phone { width: min(300px, 78vw); margin-inline: auto; border: 8px solid #26332f; border-radius: 46px; overflow: hidden; background: #26332f }
+.phone { width: min(300px, 78vw); margin-inline: auto; border: 8px solid #26332f; border-radius: 46px; overflow: hidden; background: #26332f; isolation: isolate; clip-path: inset(0 round 46px) }
 .phone img { display: block; width: 100%; height: auto; border-radius: 38px }
 
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line) }
@@ -90,11 +90,11 @@ a.store:hover { border-color: var(--green) }
 /* Motion: phones settle into place as they reach the middle of the screen (hareket.js sets --t). */
 [data-tilt] { --t: 0; transform: perspective(1400px) translateY(calc(var(--t) * 48px)) rotateX(calc(var(--t) * 16deg)) scale(calc(1 - (var(--t) * var(--t)) * .06)); will-change: transform }
 .hero-phone { position: relative }
-.scroller { position: relative; aspect-ratio: 1320 / 2868; background: #faf7f0 }
+.scroller { position: relative; aspect-ratio: 1320 / 2868; background: #26332f }
 .scroller img { position: absolute; left: 0; width: 100%; border-radius: 0 }
 .sc-top { top: 0; z-index: 1 }
 .sc-bar { bottom: 0; z-index: 1 }
-.sc-view { position: absolute; inset: 6.45% 0 0; overflow: hidden }
+.sc-view { position: absolute; inset: 6.45% 0 0; overflow: hidden; border-radius: 0 0 38px 38px; clip-path: inset(0 round 0 0 38px 38px) }
 .sc-view .sc-long { --p: 0; position: static; transform: translateY(calc(var(--p) * -51.04%)) }
 .scroller { border-radius: 46px }
 .scroller > .sc-top { border-radius: 38px 38px 0 0 }
@@ -112,8 +112,9 @@ a.store:hover { border-color: var(--green) }
 .themes-stick { position: sticky; top: 64px; height: calc(100vh - 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center }
 .themes em { font-style: normal; color: var(--gold) }
 .theme-names { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px }
-.theme-names li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; color: var(--quiet); font-size: .95rem; transition: color .3s, border-color .3s, background .3s }
-.theme-names li.on { color: #052e16; background: var(--green); border-color: var(--green); font-weight: 600 }
+.theme-names button { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--quiet); font: inherit; font-size: .95rem; cursor: pointer; transition: color .3s, border-color .3s, background .3s }
+.theme-names button:hover { color: var(--green); border-color: var(--green) }
+.theme-names .on button { color: #052e16; background: var(--green); border-color: var(--green); font-weight: 600 }
 .theme-phone { position: relative; aspect-ratio: 600 / 1333; width: min(300px, 78vw, (100vh - 64px) * .42) }
 .theme-phone img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .5s, transform .6s }
 .theme-phone img.on { opacity: 1; transform: none }
@@ -129,12 +130,13 @@ a.store:hover { border-color: var(--green) }
   .themes-stick p { margin-inline: auto; font-size: .98rem }
   .themes-stick h2 { font-size: 1.7rem }
   .theme-names { justify-content: center; gap: 6px; margin-top: 14px }
-  .theme-names li { padding: 5px 11px; font-size: .82rem }
-  .theme-phone { width: min(240px, 70vw, (100vh - 64px) * .27); margin-inline: auto }
+  .theme-names button { padding: 7px 12px; font-size: .82rem }
+  .theme-phone { width: min(240px, 70vw, (100vh - 64px) * .27); margin-inline: auto; border-radius: 34px; clip-path: inset(0 round 34px) }
+  .theme-phone img { border-radius: 26px }
   .stats { grid-template-columns: 1fr 1fr }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-tilt] { transform: none }
   .hero-phone, .float-card { animation: none }
-  .theme-phone img, .theme-names li { transition: none }
+  .theme-phone img, .theme-names button { transition: none }
 }

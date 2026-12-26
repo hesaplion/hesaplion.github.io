@@ -38,6 +38,11 @@
       }
     }
   }
+  // A tapped theme name scrolls to the part of the page that shows it.
+  names.forEach((n, k) => n.querySelector('button').addEventListener('click', () => {
+    const r = track.getBoundingClientRect()
+    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + 0.5) / shots.length, behavior: still ? 'auto' : 'smooth' })
+  }))
   let queued = false
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame) } }
   addEventListener('scroll', ask, { passive: true })
