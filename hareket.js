@@ -38,10 +38,10 @@
       }
     }
   }
-  // A tapped theme name scrolls to the part of the page that shows it.
+  // A tapped theme name goes straight to its own part of the page: gliding there would flash every theme on the way.
   names.forEach((n, k) => n.querySelector('button').addEventListener('click', () => {
     const r = track.getBoundingClientRect()
-    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + 0.5) / shots.length, behavior: still ? 'auto' : 'smooth' })
+    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + 0.5) / shots.length, behavior: 'instant' })
   }))
   let queued = false
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame) } }
